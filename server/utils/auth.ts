@@ -10,13 +10,14 @@ function secrets() {
   return {
     password: String(config.listPassword || '').trim().toLowerCase(),
     mcpToken: String(config.mcpToken || ''),
+    sessionSecret: String(config.sessionSecret || ''),
   };
 }
 
 function sessionValue(): string | null {
-  const { password, mcpToken } = secrets();
-  if (!password || !mcpToken) return null;
-  return createHmac('sha256', mcpToken).update(`list:${password}`).digest('hex');
+  const { password, sessionSecret } = secrets();
+  if (!password || !sessionSecret) return null;
+  return createHmac('sha256', sessionSecret).update(`list:${password}`).digest('hex');
 }
 
 export function safeEqual(a: string, b: string): boolean {

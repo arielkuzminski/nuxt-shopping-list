@@ -2,12 +2,12 @@ import { createClient } from "@supabase/supabase-js";
 import type { ItemUI } from "../../app/types/item";
 
 const config = useRuntimeConfig();
-const url = config.public.supabaseUrl as string;
+const url = config.supabaseUrl as string;
 const serviceRoleKey = config.supabaseServiceRoleKey as string;
 
 if (!url || !serviceRoleKey) {
   throw new Error(
-    "Missing SUPABASE_URL (public.supabaseUrl) or SUPABASE_SERVICE_ROLE_KEY (runtimeConfig.supabaseServiceRoleKey)"
+    "Missing SUPABASE_URL (runtimeConfig.supabaseUrl) or SUPABASE_SERVICE_ROLE_KEY (runtimeConfig.supabaseServiceRoleKey)"
   );
 }
 
