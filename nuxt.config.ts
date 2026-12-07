@@ -8,6 +8,9 @@ export default defineNuxtConfig({
     },
     // private keys (server-only)
     supabaseServiceRoleKey: process.env.SUPABASE_SERVICE_ROLE_KEY || "",
+    // Device login password (case-insensitive) and MCP access token.
+    listPassword: process.env.LIST_PASSWORD || "",
+    mcpToken: process.env.MCP_TOKEN || "",
   },
   compatibilityDate: "2025-07-15",
   devtools: { enabled: true },

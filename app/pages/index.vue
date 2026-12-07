@@ -52,7 +52,10 @@ const { items, loading, hasCompletedItems, fetchItems, addItem, toggleItem, dele
 const { displayedItems, isSortedByLabel, toggleSort } = useTodoSort(items as Ref<ItemUI[]>);
 
 // Initial data fetch
-const { data } = await useFetch<ItemDTO[]>('/api/getItems');
+const { data, error } = await useFetch<ItemDTO[]>('/api/getItems');
+if (error.value?.statusCode === 401) {
+  await navigateTo('/login');
+}
 if (data.value) {
   // Initialize items from server
   items.value = data.value.map(item => ({
